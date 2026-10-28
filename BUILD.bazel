@@ -23,11 +23,10 @@ pyx_library(
 
 mypy_test(
     name = "mypy_test",
-    srcs = glob(
-        ["**/*.py"],
-        exclude = ["setup.py"],
-    ),
+    # Type-check pytox modules as pytox.* against extension stubs.
+    srcs = glob(["pytox/**/*.py"]),
     path = ["py_toxcore_c"],
+    deps = [":pytox"],
 )
 
 py_library(
