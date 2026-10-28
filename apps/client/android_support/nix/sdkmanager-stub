@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Stands in for sdkmanager on the read-only SDK from nixpkgs, which has all PyTox
+# needs: lists the installed build tools, and installs nothing. The SDK's own
+# old sdkmanager doesn't run on Java 17.
+for arg in "$@"; do
+  if [ "$arg" = --list ]; then
+    for d in "$ANDROID_HOME"/build-tools/*/; do
+      echo "  build-tools;$(basename "$d") | installed"
+    done
+  fi
+done
+exit 0

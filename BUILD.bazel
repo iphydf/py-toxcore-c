@@ -1,3 +1,4 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
 load("@rules_python//python:defs.bzl", "py_library")
 load("//third_party/python:build_defs.bzl", "mypy_test", "pyx_library")
 load("//tools/project:build_defs.bzl", "project")
@@ -21,13 +22,50 @@ pyx_library(
     visibility = ["//visibility:public"],
 )
 
+filegroup(
+    name = "pytox_py_srcs",
+    srcs = glob(["pytox/**/*.py"]),
+    visibility = ["//py_toxcore_c/apps/client:__pkg__"],
+)
+
+cc_binary(
+    name = "tox_android.so",
+    srcs = ["pytox/toxcore/tox.cpp"],
+    copts = [
+        "-DCYTHON_PROFILE=0",
+        "-funsigned-char",
+    ],
+    linkshared = True,
+    target_compatible_with = ["@platforms//os:android"],
+    visibility = ["//py_toxcore_c/apps/client:__pkg__"],
+    deps = [
+        "//c-toxcore",
+        "@pytox_p4a_runtime//:python_android",
+    ],
+)
+
+cc_binary(
+    name = "toxav_android.so",
+    srcs = ["pytox/toxav/toxav.cpp"],
+    copts = [
+        "-DCYTHON_PROFILE=0",
+        "-funsigned-char",
+    ],
+    linkshared = True,
+    target_compatible_with = ["@platforms//os:android"],
+    visibility = ["//py_toxcore_c/apps/client:__pkg__"],
+    deps = [
+        "//c-toxcore",
+        "@pytox_p4a_runtime//:python_android",
+    ],
+)
+
 mypy_test(
     name = "mypy_test",
-    srcs = glob(
-        ["**/*.py"],
-        exclude = ["setup.py"],
-    ),
+    # Type-check pytox modules as pytox.* against extension stubs.
+    srcs = glob(["pytox/**/*.py"]),
     path = ["py_toxcore_c"],
+    deps = [":pytox"],
 )
 
 py_library(

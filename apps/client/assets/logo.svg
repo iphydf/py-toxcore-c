@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="400" viewBox="0 0 400 400">
+  <!-- Full-bleed for Android adaptive icons (middle two-thirds are always shown). -->
+  <defs>
+    <linearGradient id="p" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3776AB"/>
+      <stop offset="1" stop-color="#1A4969"/>
+    </linearGradient>
+    <!-- The Tox padlock, with the speech bubble in its shackle. -->
+    <path id="lock" fill-rule="evenodd"
+      d="M128.06,-0.25C97.04,-0.25 66,20.5 66,62l0,30 -16,0c-17.94,0 -29,12.35 -29,30l0,104c0,18.08 11.94,29.94 30,30l154,0.5c17.98,0.06 30,-12.48 30,-30.5l0,-104c0,-17.94 -12.07,-30.58 -30,-30l-15,0 0.03,-30C190.08,20.5 159.08,-0.25 128.06,-0.25ZM128,25c21.06,0 36,15.48 36,35 0,20.47 -8,40 -36,50 5,-8 7,-11 8,-19C107,94 92,78.8 92,60 92,41.2 106.94,25 128,25Z"/>
+    <!-- The body starts where the shackle meets it. -->
+    <clipPath id="shackle"><rect x="-100" y="-100" width="456" height="192"/></clipPath>
+    <clipPath id="body"><rect x="-100" y="92" width="456" height="264"/></clipPath>
+  </defs>
+  <rect width="400" height="400" fill="url(#p)"/>
+  <!-- Python's blue and yellow. -->
+  <g transform="translate(200 194.44) scale(0.72917) translate(-128 -128)">
+    <use xlink:href="#lock" fill="#fff" clip-path="url(#shackle)"/>
+    <use xlink:href="#lock" fill="#FFD43B" clip-path="url(#body)"/>
+  </g>
+  <!-- A small snake on the padlock. -->
+  <g transform="translate(200.11 195.15) scale(1.0482) translate(-200 -200)">
+    <path d="M 150.6 251.1 Q 147 260 135 263 Q 153 267 165.4 256.9 Z" fill="#306998"/>
+    <path d="M 158 254 C 168 228, 192 226, 200 246 S 226 270, 238 241" fill="none" stroke="#306998" stroke-width="16" stroke-linecap="round"/>
+    <ellipse cx="243" cy="231" rx="17" ry="12" transform="rotate(-50 243 231)" fill="#306998"/>
+    <circle cx="247" cy="226" r="3.5" fill="#FFD43B"/>
+    <path d="M 252 218 L 256 211 L 255 204 M 256 211 L 262 207" fill="none" stroke="#E0533D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
